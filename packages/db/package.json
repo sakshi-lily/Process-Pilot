@@ -1,0 +1,13 @@
+{
+  "name": "@processpilot/db", "version": "0.0.0", "private": true, "type": "module", "exports": "./src/index.ts",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "check": "prisma validate && prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code",
+    "seed": "tsx prisma/seed.ts",
+    "plans": "tsx prisma/seed.ts --overwrite",
+    "typecheck": "tsc"
+  },
+  "dependencies": { "@prisma/adapter-pg": "7.10.0", "@prisma/client": "7.10.0" },
+  "devDependencies": { "prisma": "7.10.0" }
+}

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@processpilot/ui/styles/tokens.css";
+@source "../../../../packages/ui/src";
+
+html { --font-sans: var(--font-inter), system-ui, sans-serif; }
+body { background: var(--color-surface); color: var(--color-ink); font-size: var(--text-body); line-height: var(--text-body--line-height); }
+button:not(:disabled), select { cursor: pointer; }
+
+/* The builder's surface, also used where the site shows a workflow. */
+.dot-grid { background-color: var(--color-canvas); background-image: radial-gradient(#cfd4db 1px, transparent 1px); background-size: 20px 20px; }

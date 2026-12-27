@@ -1,0 +1,5 @@
+[
+  { "id": "free", "name": "Free", "monthlyExecutionLimit": 500, "monthlyAiTokenLimit": 100000, "activeWorkflowLimit": 3, "memberLimit": 2 },
+  { "id": "pro", "name": "Pro", "monthlyExecutionLimit": 10000, "monthlyAiTokenLimit": 2000000, "activeWorkflowLimit": 50, "memberLimit": 10 },
+  { "id": "business", "name": "Business", "monthlyExecutionLimit": 100000, "monthlyAiTokenLimit": 20000000, "activeWorkflowLimit": null, "memberLimit": null }
+]

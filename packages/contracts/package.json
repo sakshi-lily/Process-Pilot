@@ -1,0 +1,2 @@
+{ "name": "@processpilot/contracts", "version": "0.0.0", "private": true, "type": "module", "exports": "./src/index.ts",
+  "scripts": { "typecheck": "tsc", "test": "tsx --test \"test/**/*.test.ts\"" }, "dependencies": { "zod": "^4.6.7" } }

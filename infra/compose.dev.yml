@@ -1,0 +1,21 @@
+# Local services only. Passwords here are for development and are published in .env.example.
+name: processpilot
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: processpilot, POSTGRES_PASSWORD: dev_owner }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./postgres/dev-roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d processpilot"], interval: 2s, retries: 30 }
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis:/data"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+  mail: # Catches every email. Read them at http://localhost:8025
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes: { postgres: {}, redis: {} }

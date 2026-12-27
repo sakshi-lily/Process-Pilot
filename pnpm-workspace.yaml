@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+# Packages that may run an install script. Everything else is blocked.
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - esbuild
+  - prisma
+  - sharp

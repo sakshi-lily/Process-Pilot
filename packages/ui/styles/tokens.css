@@ -1,0 +1,67 @@
+/* ProcessPilot design tokens. Tailwind CSS 4 reads this @theme block and generates the
+   utilities (bg-canvas, text-muted, border-line, rounded-control …). Import after "tailwindcss".
+   Rules for use: docs/DESIGN_SYSTEM.md. Contrast: node packages/ui/styles/contrast.test.mjs */
+@theme static { /* static: keep every variable, since SVG marks use some that no utility does */
+  /* Surfaces */
+  --color-surface: #ffffff;        /* panels, nodes, tables, inputs */
+  --color-canvas: #f6f7f8;         /* app background, builder canvas */
+  --color-sunken: #eceef1;         /* pressed, selected row, code */
+  --color-rail: #171b22;           /* sidebar */
+  --color-rail-active: #2a303a;    /* current item in the sidebar */
+
+  /* Lines */
+  --color-line: #dde1e6;           /* dividers and panel edges */
+  --color-line-strong: #858e9b;    /* inputs, node edges, ports: 3:1 or better */
+
+  /* Text */
+  --color-ink: #14181f;
+  --color-muted: #56606e;
+  --color-rail-ink: #f2f4f7;
+  --color-rail-muted: #a3adbb;
+
+  /* Electric blue: primary action, selection, focus, link. Nothing decorative. */
+  --color-accent: #1f4fe0;
+  --color-accent-hover: #183fb8;
+  --color-accent-soft: #e9eefd;
+  --color-accent-on-dark: #6f93ff; /* the logo step on the sidebar */
+
+  /* Violet: only where a language model made or will make the decision. */
+  --color-ai: #6a45d1;
+  --color-ai-soft: #f0ecfb;
+
+  /* Status. Always paired with a shape and a word, never colour alone. */
+  --color-success: #17734a;
+  --color-success-soft: #e4f3eb;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fbf0d9;
+  --color-danger: #b9301f;
+  --color-danger-soft: #fbe9e6;
+
+  /* Type */
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-small: 0.75rem;     --text-small--line-height: 1.125rem;
+  --text-ui: 0.8125rem;      --text-ui--line-height: 1.25rem;
+  --text-body: 0.875rem;     --text-body--line-height: 1.375rem;
+  --text-heading: 1rem;      --text-heading--line-height: 1.5rem;
+  --text-title: 1.375rem;    --text-title--line-height: 1.75rem;
+  --text-display: 2.75rem;   --text-display--line-height: 3rem;
+
+  /* Radius follows size: small things are crisp, containers only slightly softer. */
+  --radius-mark: 2px;        /* ports, checkboxes */
+  --radius-control: 5px;     /* buttons, inputs, menu items */
+  --radius-panel: 8px;       /* nodes, dialogs, popovers */
+
+  /* One shadow, for things that float over the page. Panels use a line instead. */
+  --shadow-float: 0 8px 24px rgb(20 24 31 / 0.14), 0 0 0 1px rgb(20 24 31 / 0.06);
+
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}

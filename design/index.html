@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ProcessPilot design direction</title>
+<meta name="claude:search" content="Design direction for ProcessPilot, a workflow automation product. Shows the logo, a selectable workflow builder, an execution timeline, a dashboard in its new and used states, and the colours, type, controls and status marks behind them. White and graphite with electric blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--color-surface: #ffffff;
+--color-canvas: #f6f7f8;
+--color-sunken: #eceef1;
+--color-rail: #171b22;
+--color-rail-active: #2a303a;
+--color-line: #dde1e6;
+--color-line-strong: #858e9b;
+--color-ink: #14181f;
+--color-muted: #56606e;
+--color-rail-ink: #f2f4f7;
+--color-rail-muted: #a3adbb;
+--color-accent: #1f4fe0;
+--color-accent-hover: #183fb8;
+--color-accent-soft: #e9eefd;
+--color-ai: #6a45d1;
+--color-ai-soft: #f0ecfb;
+--color-success: #17734a;
+--color-success-soft: #e4f3eb;
+--color-warning: #8a5a00;
+--color-warning-soft: #fbf0d9;
+--color-danger: #b9301f;
+--color-danger-soft: #fbe9e6;
+--font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+--radius-mark: 2px;
+--radius-control: 5px;
+--radius-panel: 8px;
+--shadow-float: 0 8px 24px rgb(20 24 31 / 0.14), 0 0 0 1px rgb(20 24 31 / 0.06);}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--color-surface);color:var(--color-ink);font:400 .9375rem/1.55 var(--font-sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h2{font-size:1.75rem;line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:26ch}
+button{font:inherit;color:inherit;cursor:pointer}
+.i{width:16px;height:16px;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.lede{color:var(--color-muted);max-width:62ch;margin-top:8px}
+.eg{font-size:.8125rem;color:var(--color-muted);margin-top:10px}
+section{padding:72px 0}
+.b{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--radius-control);border:1px solid var(--color-line-strong);background:var(--color-surface);font-size:.8125rem;font-weight:500;white-space:nowrap}
+.b:hover{background:var(--color-canvas)}.b.p{background:var(--color-accent);border-color:var(--color-accent);color:#fff}.b.p:hover{background:var(--color-accent-hover)}
+.b.d{background:var(--color-danger);border-color:var(--color-danger);color:#fff}.b.q{border-color:transparent;background:none}.b.q:hover{background:var(--color-sunken)}
+.b:disabled{color:var(--color-muted);border-color:var(--color-line);background:var(--color-canvas);cursor:not-allowed}
+.app{border:1px solid var(--color-line);border-radius:var(--radius-panel);overflow:hidden;background:var(--color-surface);font-size:.8125rem;line-height:1.5}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></symbol><symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol><symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></symbol><symbol id="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></symbol><symbol id="split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></symbol><symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol><symbol id="db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></symbol><symbol id="approve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></symbol><symbol id="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></symbol><symbol id="end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" x2="4" y1="22" y2="15"></line></symbol><symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></symbol><symbol id="flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></symbol><symbol id="runs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></symbol><symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></symbol><symbol id="team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol><symbol id="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol><symbol id="redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></symbol><symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></symbol><symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></symbol><symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></symbol><symbol id="mk" viewBox="0 0 24 24"><path d="M6 21.5V4h12.5v9H14" fill="none" stroke="#14181f" stroke-width="3"/><path d="M9 10h6v6H9z" fill="#1f4fe0"/></symbol><symbol id="mkd" viewBox="0 0 24 24"><path d="M6 21.5V4h12.5v9H14" fill="none" stroke="#f2f4f7" stroke-width="3"/><path d="M9 10h6v6H9z" fill="#6f93ff"/></symbol></svg>
+<style>
+header{padding:28px 0 22px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.375rem;letter-spacing:-.03em}
+h1{font-size:.9375rem;font-weight:400;color:var(--color-muted);max-width:60ch}
+#builder{display:grid;grid-template-columns:200px minmax(0,1fr) 288px;height:760px}
+.rail{background:var(--color-rail);color:var(--color-rail-muted);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.rail .logo{font-size:.9375rem;color:var(--color-rail-ink);padding:2px 8px 16px;gap:8px}
+.rail span.n{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:var(--radius-control);font-weight:500}
+.rail span.n.on{background:var(--color-rail-active);color:var(--color-rail-ink)}
+.rail hr{border:0;border-top:1px solid var(--color-rail-active);margin:10px 8px;width:auto}
+.mid{display:flex;flex-direction:column;background:var(--color-canvas)}
+.bar{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;background:var(--color-surface);border-bottom:1px solid var(--color-line)}
+.bar b{font-weight:600;font-size:.875rem;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv{position:relative;flex:1;overflow:auto;background-image:radial-gradient(#cfd4db 1px,transparent 1px);background-size:20px 20px}
+.cv>div{position:relative;width:560px;height:860px;margin:0 auto}
+.cv svg.e{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:228px;height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left;background:var(--color-surface);border:1px solid var(--color-line-strong);border-radius:var(--radius-panel);line-height:1.3}
+.nd:hover{border-color:var(--color-ink)}
+.nd[aria-pressed=true]{border-color:var(--color-accent);box-shadow:0 0 0 1px var(--color-accent)}
+.nd b{display:block;font-weight:600}.nd small{font-size:.75rem;color:var(--color-muted)}
+.nd::before,.nd::after{content:"";position:absolute;left:calc(50% - 4px);width:8px;height:8px;background:var(--color-surface);border:1.5px solid var(--color-line-strong);border-radius:var(--radius-mark)}
+.nd::before{top:-5px}.nd::after{bottom:-5px}.nd.nd-a::before,.nd.nd-z::after{display:none}
+.nd[aria-pressed=true]::before,.nd[aria-pressed=true]::after{background:var(--color-accent);border-color:var(--color-accent)}
+.ln{position:absolute;font-size:.75rem;font-weight:500;background:var(--color-canvas);padding:0 5px;color:var(--color-muted);transform:translate(-50%,-50%)}
+.pn{border-left:1px solid var(--color-line);display:flex;flex-direction:column}
+.pn h3{font-size:.875rem;font-weight:600;display:flex;gap:8px;align-items:center;height:52px;padding:0 16px;border-bottom:1px solid var(--color-line)}
+.pn .f{padding:16px;display:grid;gap:14px;align-content:start;flex:1;overflow:auto}
+.pn dt{font-weight:500;margin-bottom:4px}.pn dd{border:1px solid var(--color-line-strong);border-radius:var(--radius-control);padding:6px 9px;white-space:pre-line;overflow-wrap:anywhere}
+.pn code{font:.75rem var(--font-mono);background:var(--color-accent-soft);color:var(--color-accent);padding:1px 4px;border-radius:var(--radius-mark)}
+.pn .t{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--color-line)}
+@media(max-width:980px){#builder{grid-template-columns:minmax(0,1fr);height:auto}.rail{display:none}.pn{border-left:0;border-top:1px solid var(--color-line)}.cv{height:560px;flex:none}}
+@media(max-width:640px){.bar .h{display:none}.cv{height:auto}.cv>div{width:auto;height:auto;padding:16px;display:grid;gap:12px}.cv svg.e,.ln{display:none}.nd{position:relative;left:auto!important;top:auto!important;width:100%}}
+</style>
+<header><div class="wrap"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24"><use href="#mk"/></svg>ProcessPilot</div><h1>Design direction for approval. The screens are working specimens with example content, not the product. Select any step in the workflow.</h1></div></header>
+<div class="wrap"><div class="app" id="builder">
+<nav class="rail" aria-label="Example navigation"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#mkd"/></svg>ProcessPilot</div>
+<span class="n"><svg class="i"><use href="#home"/></svg>Dashboard</span><span class="n on"><svg class="i"><use href="#flow"/></svg>Workflows</span><span class="n"><svg class="i"><use href="#runs"/></svg>Executions</span><span class="n"><svg class="i"><use href="#approve"/></svg>Approvals</span><span class="n"><svg class="i"><use href="#chart"/></svg>Analytics</span><hr><span class="n"><svg class="i"><use href="#plug"/></svg>Integrations</span><span class="n"><svg class="i"><use href="#team"/></svg>Team</span><span class="n"><svg class="i"><use href="#card"/></svg>Plan and usage</span><span class="n"><svg class="i"><use href="#gear"/></svg>Settings</span></nav>
+<div class="mid"><div class="bar"><b>Contact form follow-up</b><span class="b q h">Draft, saved</span><span class="b h">Test run</span><span class="b p">Publish</span></div><div class="cv" tabindex="0" aria-label="Workflow canvas"><div id="cv"></div></div></div>
+<aside class="pn" id="pn" aria-live="polite"></aside>
+</div></div>
+
+<style>
+.run{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:56px;align-items:start}
+.tl{position:relative}
+.tl li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 14px;padding:0 0 22px;position:relative}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--color-ink)}
+.tl li.w::before,.tl li.x::before{background:repeating-linear-gradient(var(--color-line-strong) 0 4px,transparent 4px 8px)}
+.tl b{font-weight:600}.tl p{color:var(--color-muted)}.tl time{color:var(--color-muted);font-variant-numeric:tabular-nums}
+.tl .m{width:20px;height:20px;background:var(--color-surface);position:relative}
+.tl .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--color-line)}.rh b{font-size:.875rem;font-weight:600}
+@media(max-width:860px){.run{grid-template-columns:minmax(0,1fr);gap:28px}section{padding:52px 0}}
+</style>
+<section><div class="wrap run"><div><h2>An execution reads as one line</h2><p class="lede">The connector is the signature of the product. The canvas draws it, the logo is made from it, and every execution is told along it: solid where work has happened, dashed where it hasn't.</p><p class="lede">Status is always a shape and a word as well as a colour, so it survives colour blindness and a glance.</p></div>
+<div class="app"><div class="rh"><b>Contact form follow-up</b><span>Waiting for approval</span></div><ol class="tl" id="tl" style="padding:22px 20px 0"></ol></div></div></section>
+
+<style>
+.dash{background:var(--color-canvas);border-block:1px solid var(--color-line)}
+.seg{display:inline-flex;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);overflow:hidden;background:var(--color-surface)}
+.seg button{border:0;background:none;height:36px;padding:0 14px;font-size:.8125rem;font-weight:500}.seg button[aria-pressed=true]{background:var(--color-ink);color:#fff}
+.dt{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.led{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--color-line)}
+.led div{padding:18px 20px}.led div+div{border-left:1px solid var(--color-line)}
+.led dt{color:var(--color-muted)}.led dd{font-size:1.625rem;font-weight:600;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two>div{padding:20px}.two>div+div{border-left:1px solid var(--color-line)}
+.two h3,.first h3{font-size:.875rem;font-weight:600;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:1px solid var(--color-line-strong)}
+.bars i{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i::after{content:"";height:var(--s);background:var(--color-ink)}.bars i::before{content:"";height:var(--f);background:var(--color-danger);margin-bottom:1px}
+.ax{display:flex;justify-content:space-between;color:var(--color-muted);font-size:.75rem;margin-top:6px}
+.rw{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid var(--color-line)}.rw:first-of-type{border-top:0}.rw span:last-child{color:var(--color-muted)}
+.first{padding:44px 20px;display:grid;gap:4px;justify-items:start;max-width:560px}.first textarea{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);resize:vertical;color:inherit;background:var(--color-surface)}
+[hidden]{display:none!important}
+@media(max-width:760px){.led{grid-template-columns:1fr 1fr}.led div:nth-child(3){border-left:0}.led div:nth-child(n+3){border-top:1px solid var(--color-line)}.two{grid-template-columns:minmax(0,1fr)}.two>div+div{border-left:0;border-top:1px solid var(--color-line)}}
+</style>
+<section class="dash"><div class="wrap"><div class="dt"><div><h2>The dashboard never invents a number</h2><p class="lede">Figures sit in one ruled strip, not four floating cards. A new organization sees a place to start instead of a row of zeros.</p></div><div class="seg"><button id="s1" aria-pressed="true">In use</button><button id="s0" aria-pressed="false">First visit</button></div></div>
+<div class="app" id="d1"><dl class="led"><div><dt>Workflows</dt><dd>14</dd></div><div><dt>Active</dt><dd>9</dd></div><div><dt>Succeeded, 14 days</dt><dd id="ok"></dd></div><div><dt>Failed, 14 days</dt><dd id="ko"></dd></div></dl><div class="two"><div><h3>Executions per day</h3><div class="bars" id="bars" role="img" aria-label="Example chart: executions per day over 14 days, with failures in red on top"></div><div class="ax"><span>14 days ago</span><span>Red is failed</span><span>Today</span></div></div><div><h3>Latest executions</h3><div id="rw"></div></div></div></div>
+<div class="app" id="d0" hidden><div class="first"><h3>What should run by itself?</h3><textarea id="ask" rows="3" aria-label="Describe a workflow">When a customer submits the contact form, save the lead, confirm by email and tell the sales team.</textarea><p class="eg" style="margin:4px 0 12px">You review every step before anything runs.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="b p">Draft the workflow</span><span class="b">Start from an empty canvas</span></div></div></div>
+<p class="eg">Example figures. In the product, each one is a query on the organization's own executions.</p></div></section>
+
+<style>
+.sw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:28px 0 56px;border-radius:var(--radius-panel);overflow:hidden;border:1px solid var(--color-line)}
+.sw div{padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.8125rem;line-height:1.4}.sw b{font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.g3 h3{font-size:1rem;font-weight:600;margin-bottom:14px}
+.ty li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--color-line)}.ty small{color:var(--color-muted);white-space:nowrap}
+.st li,.nt li{display:flex;align-items:center;gap:10px;padding:7px 0}.nt{columns:2}.nt li{break-inside:avoid}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--color-line);border-radius:var(--radius-panel);overflow:hidden;margin-top:56px}.lg div{height:150px;display:grid;place-items:center}
+@media(max-width:860px){.sw{grid-template-columns:repeat(6,minmax(0,1fr))}.sw div{grid-column:span 3!important;min-height:92px}.g3,.lg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap"><h2>One accent for action, one for judgement</h2><p class="lede">Blue marks what you can do or have selected. Violet appears only where a language model decides something. Everything else is white, graphite and a hairline.</p>
+<div class="sw" id="sw"></div>
+<div class="g3"><div><h3>Inter, six sizes</h3><ul class="ty"><li><span style="font-size:1.375rem;font-weight:600;letter-spacing:-.02em">Page title</span><small>22 semibold</small></li><li><span style="font-size:1rem;font-weight:600">Section heading</span><small>16 semibold</small></li><li><span style="font-size:.875rem">Body and descriptions</span><small>14 regular</small></li><li><span style="font-size:.8125rem;font-weight:500">Controls and tables</span><small>13 medium</small></li><li><span style="font-size:.75rem">Timestamps, hints</span><small>12 regular</small></li></ul><p class="eg">The sixth, 44, is for the landing page.</p></div>
+<div><h3>Controls</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px"><button class="b p">Publish</button><button class="b">Test run</button><button class="b q">Cancel</button><button class="b d">Delete workflow</button><button class="b" disabled>Publish</button></div><h3>Execution status</h3><ul class="st" id="st"></ul></div>
+<div><h3>Ten step types</h3><ul class="nt" id="nt"></ul></div></div>
+<div class="lg"><div><svg width="72" height="72" viewBox="0 0 24 24"><use href="#mk"/></svg></div><div style="background:var(--color-rail);color:#fff"><span class="logo"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#mkd"/></svg>ProcessPilot</span></div><div style="gap:20px;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24"><use href="#mk"/></svg><svg width="24" height="24" viewBox="0 0 24 24"><use href="#mk"/></svg><svg width="16" height="16" viewBox="0 0 24 24"><use href="#mk"/></svg></div></div>
+<p class="lede" style="margin-top:14px">The mark is a P drawn as a route: a line that leaves, turns, comes back and lands on a step.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),ic=(n,c='')=>`<svg class="i" style="${c}"><use href="#${n}"/></svg>`;
+// Builder specimen
+const X=60,Y=24,P=84;
+const N=[
+["zap","Contact form submitted","Webhook",0,0,[["Name","Contact form submitted"],["Starts when","A form posts to this workflow's private URL"],["Expected fields","name, email, message"]]],
+["split","Is the email valid?","Condition",0,1,[["Name","Is the email valid?"],["If","{{trigger.email}} is a valid email"],["Otherwise","Follow the No path"]]],
+["db","Save the lead","Database",0,2,[["Name","Save the lead"],["Collection","Leads"],["Values","name  {{trigger.name}}\nemail  {{trigger.email}}"]]],
+["mail","Send confirmation","Email",0,3,[["Name","Send confirmation"],["To","{{trigger.email}}"],["Subject","We received your message"],["If it fails","Try 3 times, then stop the execution"]]],
+["bell","Notify the sales team","Notification",0,4,[["Name","Notify the sales team"],["Who","Everyone with the Member role"],["Message","New lead: {{trigger.name}}"]]],
+["clock","Wait 2 days","Delay",0,5,[["Name","Wait 2 days"],["Wait for","2 days"],["While waiting","Nothing is held open. The execution survives a restart."]]],
+["ai","Draft the follow-up","AI agent",0,6,[["Name","Draft the follow-up"],["Instructions","Write a short, polite follow-up to {{trigger.message}}"],["Allowed tools","Read from Leads"],["Limits","5 steps, 60 seconds"]]],
+["approve","Approve before sending","Approval",0,7,[["Name","Approve before sending"],["Approver","Anyone with the Admin role"],["If nobody answers","Reject after 3 days"],["If rejected","Stop the execution"]]],
+["mail","Ask for a valid email","Email",1,2,[["Name","Ask for a valid email"],["To","Sales inbox"],["Subject","Contact form: email needs checking"]]],
+["end","End","Stop here",1,3,[["Name","End"],["Result","Mark the execution as succeeded"]]],
+["mail","Send follow-up","Email",0,8,[["Name","Send follow-up"],["To","{{trigger.email}}"],["Body","{{draft_follow_up.text}}"]]],
+["end","End","Finished",0,9,[["Name","End"],["Result","Mark the execution as succeeded"]]]];
+const px=n=>n[3]?316:X-20,py=n=>Y+n[4]*P,cx=n=>px(n)+114;
+const main=[0,1,2,3,4,5,6,7,10,11];let e='';main.slice(1).forEach((b,i)=>{const a=main[i];e+=`M${cx(N[a])} ${py(N[a])+52}V${py(N[b])}`});
+e+=`M${cx(N[1])} ${py(N[1])+68}H${cx(N[8])}V${py(N[8])}M${cx(N[8])} ${py(N[8])+52}V${py(N[9])}`;
+$('cv').innerHTML=`<svg class="e" aria-hidden="true"><path d="${e}" fill="none" stroke="var(--color-line-strong)" stroke-width="1.5"/></svg>`+N.map((n,i)=>`<button class="nd${i?'':' nd-a'}${i==9||i==11?' nd-z':''}" data-i="${i}" style="left:${px(n)}px;top:${py(n)}px" aria-pressed="false">${ic(n[0],'width:18px;height:18px;color:var(--color-'+(n[0]=='ai'?'ai':'ink')+')')}<span><b>${n[1]}</b><small>${n[2]}</small></span></button>`).join('')+`<span class="ln" style="left:${cx(N[1])-20}px;top:${py(N[1])+60}px;transform:translate(-50%,-30%)">Yes</span><span class="ln" style="left:${cx(N[8])-90}px;top:${py(N[1])+68}px">No</span>`;
+const sel=i=>{const n=N[i];document.querySelectorAll('.nd').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+$('pn').innerHTML=`<h3>${ic(n[0],n[0]=='ai'?'color:var(--color-ai)':'')}${n[2]}</h3><dl class="f">${n[5].map(([k,v])=>`<div><dt>${k}</dt><dd>${v.replace(/\{\{(.+?)\}\}/g,'<code>$1</code>')}</dd></div>`).join('')}</dl><div class="t"><span class="b">${ic('copy')}Duplicate</span><span class="b q">${ic('trash')}Delete</span></div>`};
+$('cv').onclick=ev=>{const b=ev.target.closest('.nd');if(b)sel(+b.dataset.i)};sel(3);
+// Status marks
+const M={ok:['success','<circle cx="10" cy="10" r="8" fill="C"/><path d="M6.5 10.3l2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none"/>'],run:['accent','<circle cx="10" cy="10" r="7" fill="#fff" stroke="C" stroke-width="2"/><path d="M10 5.5a4.5 4.5 0 0 1 0 9z" fill="C"/>'],wait:['warning','<rect x="3" y="3" width="14" height="14" rx="2" fill="#fff" stroke="C" stroke-width="2"/><path d="M8 7v6M12 7v6" stroke="C" stroke-width="2"/>'],bad:['danger','<path d="M10 1l9 9-9 9-9-9z" fill="C"/><path d="M7.4 7.4l5.2 5.2M12.6 7.4l-5.2 5.2" stroke="#fff" stroke-width="1.8"/>'],next:['line-strong','<circle cx="10" cy="10" r="6" fill="#fff" stroke="C" stroke-width="2"/>']};
+const mk=k=>`<svg class="m" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${M[k][1].replaceAll('"C"',`"var(--color-${M[k][0]})"`)}</svg>`;
+$('st').innerHTML=[['ok','Succeeded'],['run','Running'],['wait','Waiting for a person or a time'],['bad','Failed'],['next','Not reached']].map(([k,t])=>`<li>${mk(k)}${t}</li>`).join('');
+$('tl').innerHTML=[['ok','','Contact form submitted','Webhook received','0.1 s'],['ok','','Is the email valid?','Took the Yes path','0.0 s'],['ok','','Save the lead','1 record added to Leads','0.1 s'],['ok','','Send confirmation','Sent on the second try. First try: mail server timed out after 10 s','12.4 s'],['ok','','Wait 2 days','Resumed on time','2 d'],['ok','','Draft the follow-up','AI agent, 2 of 5 steps used','4.8 s'],['wait','w','Approve before sending','Waiting for an Admin','3 h',`<div class="act"><span class="b p">Approve</span><span class="b">Reject</span></div>`],['next','x','Send follow-up','Not reached','']].map(([k,c,t,d,s,a=''])=>`<li class="${c}">${mk(k)}<div><b>${t}</b><p>${d}</p>${a}</div><time>${s}</time></li>`).join('');
+// Dashboard specimen: totals are computed from the bars
+const S=[31,34,29,12,9,36,41,38,40,33,14,11,43,27],F=[1,0,2,0,0,1,0,6,1,0,0,0,1,0],sum=a=>a.reduce((x,y)=>x+y,0);
+$('ok').textContent=sum(S);$('ko').textContent=sum(F);$('bars').innerHTML=S.map((s,i)=>`<i style="--s:${s*2}%;--f:${F[i]*2}%"></i>`).join('');
+$('rw').innerHTML=[['ok','Contact form follow-up','2 min ago'],['run','Daily delayed-order check','Running'],['wait','Refund over limit','Waiting 1 h'],['bad','Sync new customers','Failed 3 h ago']].map(([k,t,w])=>`<div class="rw">${mk(k)}<span>${t}</span><span>${w}</span></div>`).join('');
+for(const k of [0,1])$('s'+k).onclick=()=>{for(const j of [0,1]){$('d'+j).hidden=j!=k;$('s'+j).setAttribute('aria-pressed',j==k)}};
+$('sw').innerHTML=[['White','surface','ink',3],['Canvas','canvas','ink',2],['Graphite','rail','rail-ink',2],['Electric blue','accent','surface',3],['AI violet','ai','surface',2],['Ink','ink','surface',3],['Succeeded','success','surface',3],['Waiting','warning','surface',3],['Failed','danger','surface',3]].map(([n,b,f,s])=>`<div style="grid-column:span ${s};background:var(--color-${b});color:var(--color-${f})"><b>${n}</b>${getComputedStyle(document.documentElement).getPropertyValue('--color-'+b).trim()}</div>`).join('');
+$('nt').innerHTML=[['zap','Trigger'],['globe','HTTP request'],['mail','Email'],['ai','AI agent'],['split','Condition'],['clock','Delay'],['db','Database'],['approve','Approval'],['bell','Notification'],['end','End']].map(([i,t])=>`<li>${ic(i,i=='ai'?'color:var(--color-ai)':'')}${t}</li>`).join('');
+}</script></body></html>

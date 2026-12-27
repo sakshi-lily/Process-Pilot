@@ -1,0 +1,25 @@
+{
+  "name": "processpilot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=24.7 <25" },
+  "scripts": {
+    "env:init": "node scripts/setup-env.mjs",
+    "services": "docker compose -f infra/compose.dev.yml up -d --wait",
+    "db:migrate": "pnpm --filter @processpilot/db migrate",
+    "db:check": "pnpm --filter @processpilot/db check",
+    "db:seed": "pnpm --filter @processpilot/db seed",
+    "db:plans": "pnpm --filter @processpilot/db plans",
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm --filter @processpilot/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test:db": "node scripts/prepare-test-db.mjs",
+    "test": "node packages/ui/styles/contrast.test.mjs && pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}

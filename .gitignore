@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+packages/db/src/generated/
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
